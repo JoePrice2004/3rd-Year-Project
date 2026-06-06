@@ -1,0 +1,75 @@
+\chapter{Discussion}
+\section{Interpretation of results}
+
+The simulations presented in this report show how different particle based models governed by my presented system rules can create emergent collective motion. The Vicsek and Couzin model shown in this report while conceptually similar in that they both rely on hierarchical neighbour based interactions form notably different structures and behaviours in terms of group formation, responses to noise and how they maintain long term global cohesion. 
+\\
+\\
+In the Couzin model, the three zones of interaction being repulsion, alignment and attraction resulted in a developed structure of spacially dense swarms. As seen in Figures \ref{fig:couzin pic 1} - \ref{fig:couzin pic 5}, the particles began in a randomly dispersed and disordered state, then transitions into a fully cohesive ordered swarm  after around 1400 steps. This shift is shown by the significant and sustained drop in the average distance to the swarms centre of mass. Once the stable structure is formed it exhibits remarkable stability, with minimal internal fragmentation/ movement and a largely shared global direction. This behaviour aligns itself with Couzin et al. (2005), who showed that biologically plausible multi-agent rules could replicate real world group motion patterns such as milling and swarming in fish, birds and other animals \cite{animalgroups}.
+\\
+\\
+In comparison, the Vicsek model while achieving high levels of alignment presented a different route to collective order along with a different hierarchical structure. The simulations used repulsive and social forces which allowed particles to change their directions which allowed for a high average order parameter of $\phi \approx 0.8$. However the group structure formed by this model remained more fluid and less dense when compared to the Couzin model. This is evident when looking at figure \ref{fig:vicsek order} where the systems alignment fluctuated as a result of the leader driven dynamics which included directional shifts due to noise. This type of organisation is consistent with the finding in Vicsek et al. (1995), who originally showed that alignment alone is sufficient for global order, but that system wide coherence can be sensitive to noise levels \cite{selfdriven}.
+\\
+\\
+Further analysis of my Vicsek model using a Fourier transform on the order parameter provided addition insight and data that would be difficult to notice just looking at Figure \ref{fig:vicsek order}. As seen in figure \ref{fig:fourier}, the spectrum shows low frequency dominated peaks. This indicates that there were slow oscillation in the order parameter which in turn would show slow oscillations in collective behaviour. These oscillations were most likely caused due to the time dependent Gaussian vector which controls the leaders direction of travel. While the individual particles followed the local alignment rules set, the group as a whole showed a wave like formation from directional shifts which are in response to changes in the leaders influence. The absence of high frequency components in the Fourier graph show that the system was not undergoing chaotic sharp realignments but was instead undergoing smoother and more coherent transitions. 
+\\
+\\
+The multi-chain structures observed in the modified Vicsek model highlight a broader principle in collective systems: minor alterations at the leadership level can fundamentally reshape global organisation. The introduction of a second leader does not merely split the swarm spatially but changes the dynamical landscape of the system, introducing competing alignment basins and fragmenting the flow of information. This indicates that leadership topology acts as a control parameter, influencing whether the system tends toward unified or multi-centred behaviour. From a mathematical standpoint, this suggests the emergence of multiple stable attractors within the state space, governed by local update rules and stochastic perturbations. Compared to my original single-leader Vicsek system, the dual-leader configuration demonstrates how decentralised systems can flexibly self-organise into more complex, hierarchical structures without requiring global coordination. These findings reinforce the idea that small hierarchical changes can significantly enhance the adaptability and structural diversity of collective motion models. 
+\\
+\\
+Together these results show how both my models generate swarming behaviour even though they use different mechanics. The Couzin model using an emphasis on local spacial structures and implicit leadership, on the other hand the Vicsek model relies on directional consensus and having an explicit hierarchy. 
+\\
+\\
+\section{Model comparison and performance}
+
+When comparing both models presented in this report there are fundamental differences that arise in how hierarchical influence is represented and how it effects emergent behaviour in the systems. For example in the Couzin model the hierarchy arises almost naturally. There is no assigned leader however the particles that are closer to the swarms centre and those that maintain stronger alignment with their neighbour have a larger influence on the groups overall direction.
+\\
+\\
+On the other hand the Vicsek model creates hierarchy explicitly through the designation of the leader particle. The leaders direction is determined by a Gaussian vector that slowly alters over time, this acts as a global directional cue which the rest of the swarm will react in response too. While this approach is successful with creating alignment and order, it constrains the flexibility in the system as the system becomes depended on the leaders trajectory. This can be seen via the Fourier transform of the order parameter as the fluctuations show that the system has a delayed response to the leaders motion rather than spontaneous reorganisation within the group.
+\\
+\\
+Structurally speaking, I believe the Couzin model outperformed the Vicsek model in terms of maintaining spatial cohesion. This is due to the combination between the attraction and alignment which will ensure that the particles remain physically close and also align to form a stable structure, like the clump shown in \ref{fig:couzin pic 5}. In comparison, the Vicsek models particles maintained their alignment but were a lot more spread out across the volume.  
+\\
+\\
+\section{Relations to literature and Existing models}
+
+The behaviour exhibited in both models displayed in this report are consistent with prior studies of collective motion. The Vicsek model was originally proposed by Vicsek et al. in 1995 \cite{selfdriven}, and was widely studies for its 'phase transition properties'. But i believe the most important part of their study was that beyond a critical noise threshold order will break down. Although phase transitions were not primary focus in my project, the result displayed here support the idea that order will persist even under moderate noise levels, especially with the added social forces. 
+\\
+\\
+In Couzin et al. 2005, they demonstrates that zone based models will more accurately capture the complexity of animal groups, this includes the emergence of group like behaviours which consist of milling, fission/ fusion and coordinated travel \cite{animalgroups}. The structures and formations observed in my Couzin model simulations align themselves with those found in their report, especially the transition to a spatially dense, directionally aligned clump. 
+\\
+\\
+\section{Limitations of my current study}
+
+Despite the all of the insight gained from my models in this report there are limitations in the current simulations and models I have made. Firstly the sample size I've used to showcase the models through this report was $N = 20$ which is relatively small. While this amount is sufficient to observe emergent behaviour, I believe now that a small swarm may not reveal the full complexity or stability of a larger system, which are more often typically thought of as resilient to noise. 
+\\
+\\
+Second, the simulations lack a delay for reaction time, meaning all simulations assume an instantaneous reaction. Particles will respond to neighbour information without any delay. This make these models unrealistic for biological systems where response times may vary with sensory processing or decision making. However introducing a delay or inertia term could improve the realism of future simulations. 
+\\
+\\
+Third, as a starting decision I made the model used periodic boundaries to make the confined volume seem more like an open expansive space, however simulating with these boundary conditions can potentially cause issue in data. For example when looking at Figure \ref{fig:Couzin swarm} the steps of around 200-1400 are massive fluctuations in cohesion. This was caused by 2 clumps which were out of each others zone of attraction moving around with the periodic volume constantly crossing causing the average distance to the centre of mass to constantly change as the clumps get near but not close enough to attract. 
+\\
+\\
+Lastly, all model parameter were expressed only in arbitrary units. While this is standard procedure for these type of agent based models, it prevents the comparison of real word systems unless the model was calibrated with experimental data. 
+\\
+\\
+\section{Suggestions of future work}
+
+While the models implemented in this project already reveal key aspects of emergent swarm behaviour, there remain many natural mathematical extensions that would enhance both the robustness and applicability of these systems. A significant step forward would involve introducing heterogeneity among agents, where parameters such as speed, interaction strengths, and noise susceptibility vary. Studying how non-uniform particle dynamics influence global alignment and cohesion would provide deeper insights into the stability and critical thresholds of hierarchical swarms, linking to the broader study of phase transitions and collective instabilities \cite{motion}.
+\\
+\\
+Another extension would involve incorporating reaction time delays within the local update rules. Delayed responses are known to cause complex oscillations, instabilities, and richer bifurcation structures in many dynamical systems. By adding temporal lag into the Vicsek and Couzin frameworks, it would be possible to study the conditions under which hierarchical order persists or collapses, leading to connections with delay differential equations and stability analysis \cite{delay_control, flocking}.
+\\
+\\
+In addition, introducing spatial heterogeneity through environmental obstacles or external force fields could transition the current models into domains relevant for engineered multi-agent systems, such as autonomous drones or underwater vehicles. In such systems, maintaining coordinated movement while avoiding collisions and navigating dynamic environments is a critical mathematical challenge, often modelled using control theory and decentralized optimisation frameworks \cite{jadbabaie_consensus, ren_consensus}.
+\\
+\\
+Potential improvements could be made by integrating vision cones into both the Couzin and Vicsek models. At present, interactions assume full local awareness, but introducing angular perception limits would impose a directional constraint on agent interactions. This would modify the local neighbourhood topology dynamically at each timestep, reflecting a more realistic communication structure in multi-agent systems. Implementing vision cones is expected to increase system sensitivity to noise and initial conditions, potentially leading to richer spatial structures and new forms of collective behaviour, while maintaining a decentralised framework for decision-making \cite{bastien_vision}.  
+\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{vision cone.png}
+    \caption{How the implementation of a vision cone would work in the system. }
+    \label{fig:cone}
+\end{figure}
+
+Finally, extending the analysis beyond the Vicsek order parameter by developing higher-order statistical measures, such as local vorticity, mean-square displacement, or spectral entropy of the swarm, could reveal multi-scale structures and transient patterns that are not captured by global alignment alone \cite{motion}. These extensions would position the models firmly within the intersection of applied mathematics, control engineering, and dynamical systems theory, thereby paving the way for practical applications in distributed robotic swarms, search-and-rescue algorithms, and coordinated exploration tasks.

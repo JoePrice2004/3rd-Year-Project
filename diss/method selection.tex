@@ -1,0 +1,310 @@
+
+\chapter{Methods}
+
+%insert text for explaining the coming models
+To properly interpret the result of these model, it is essential to first understand how they were constructed, including the mathematical framework and interaction rules set to govern the behaviour. 
+\\
+\section{Couzin Model Equations}
+%swarm / clump model 
+%swarm cohesions
+
+The Couzin model describes the collective motion of agents using zones of repulsion, orientation, and attraction. Each agent adjusts its velocity based on interactions within these zones. This method was introduced by Iain Couzin in 2005 \cite{animalgroups}
+
+\subsection{Nearest Image Vector with Periodic Boundary Conditions}
+
+The shortest vector between two agents under periodic boundary conditions is calculated as:
+
+\[
+\mathbf{r}_{12} = \mathbf{r}_2 - \mathbf{r}_1
+\]
+
+\begin{equation} \label{eq3.1}
+\mathbf{r}_{\text{min}} = 
+\begin{cases} 
+\mathbf{r}_{12}, & \text{if } |\mathbf{r}_{12}| < \frac{L}{2} \\
+\mathbf{r}_{12} - \operatorname{sign}(\mathbf{r}_{12}) \cdot L, & \text{otherwise}
+\end{cases}
+\end{equation}
+\\
+\\
+Where:
+- \( \mathbf{r}_1, \mathbf{r}_2 \in \mathbb{R}^2 \text{ or } \mathbb{R}^3 \) are agent positions  
+- \( L \) is the domain size  
+- \( \operatorname{sign}(x) \) extracts the sign of each component  
+\\
+\\
+In a bounded domain with periodic boundaries, calculating interactions between particles requires accounting for the shortest distance across the boundary. The nearest image vector will ensure that the agents interacting across the edge will wrap around the domain correctly. This will avoid unnatural edge effects and will allow uniform simulation conditions. The piecewise equation used selects whether to adjust a position by subtracting the domain length in the appropriate direction determined by the component-wise sign comparison. 
+
+\subsection{Couzin Model Forces}
+The Couzin model simulates a biologically inspired collective motion using three spatial interaction zones: repulsion, alignment, and attraction. Each zone has a different distinct behavioural rule that will control how the particle responds to other particles in their relative positions.
+\\
+
+\subsubsection{Repulsion Force}
+
+Repulsion zone: $|r_{ij}|< r_{repulsion}$
+\\
+\\
+Particles within this zone are too close and are subject to a force that pushes them apart in order to prevent collisions. The force is directed away from the neighbouring particle. 
+
+\begin{equation} \label{eq3.2}
+\mathbf{F}_{ij}^{\text{repulsion}} = -\frac{\mathbf{r}_{ij}}{|\mathbf{r}_{ij}|}
+\end{equation}
+\\
+\\
+Where $\mathbf{r}_{ij} = \mathbf{r}_j - \mathbf{r}_i$ is the vector between particles - $F^{repulsion}_{ij}$ is the force the particles enforce on each other to repel. 
+
+\subsubsection{Alignment Force}
+
+alignment zone: $r_{repulsion}<|r_{ij}|\leq r_{alignment}$
+\\
+\\
+In this middle zone, particles aim to align their direction of travel with the nearby neighbours. The alignment force of the particle $i$ is computed as the average deviation from its neighbours velocities. 
+
+\begin{equation} \label{eq3.3}
+\mathbf{F}_i^{\text{alignment}} = \frac{1}{N_i} \sum_{j \in N_i} (\mathbf{v}_j - \mathbf{v}_i)
+\end{equation}
+\\
+\\
+Where:
+- $N_i$ is the set of neighbouring particles within the alignment zone
+- $\mathbf{v}_i$ and $\mathbf{v}_j$ are the velocities of particles
+
+\subsubsection{Attraction Force}
+
+$r_{alignment}<|r_{ij}|\leq r_{attraction}$
+\\
+\\
+At larger distances, particles exert an attractive force to maintain group cohesion. 
+
+\begin{equation} \label{eq3.4}
+\mathbf{F}_{ij}^{\text{attraction}} = \frac{\mathbf{r}_{ij}}{|\mathbf{r}_{ij}|}
+\end{equation}
+
+
+\subsection{Velocity Update}
+
+This step uses Euler integration to update the velocity of each agent, based on the computed total force acting upon it: 
+
+
+\begin{equation} \label{3.5}
+\mathbf{v}_i(t + \Delta t) = \mathbf{v}_i(t) + \mathbf{F}_i \Delta t
+\end{equation}
+\\
+Here, $F_i$ represents the net force from repulsion, alignment, and attraction zones. To ensure all agents move with the same speed $v_0$ the velocity vector is normalised after the update:
+
+\begin{equation} \label{eq3.6}
+\mathbf{v}_i \leftarrow v_0 \frac{\mathbf{v}_i}{|\mathbf{v}_i|}
+\end{equation}
+\\
+This will maintain a uniform motion for all particles, allowing only the direction to change due to interactions. 
+
+\subsection{Position Update with Periodic Boundary Conditions}
+
+The positions are also updated using Euler steps and wrapped using modulo operations to enforce its periodicity:
+
+\begin{equation} \label{3.7}
+\mathbf{r}_i(t + \Delta t) = (\mathbf{r}_i(t) + \mathbf{v}_i(t) \Delta t) \mod L
+\end{equation}
+\\
+\\
+Where:
+- \( \mathbf{r}_i \) is the agent's position  
+- The modulo operation ensures periodic boundary conditions  
+\\
+While my position update has been modified to account for my boundary conditions it still uses the standard application of the Euler method which can be seen in more depth in references \cite{selfdriven,vicsek}
+
+\subsection{Swarm Cohesion}
+
+Swarm cohesion quantifies how tightly the particles cluster around their collective centre of mass. Since the simulation operates with periodic boundary conditions, standard Cartesian averaging is unsuitable due to wrapping effects. Instead, the positions $r_i$ are first converted into angular coordinates:
+\\
+\begin{equation} \label{3.8}
+\theta_i = \frac{2 \pi \mathbf{r}_i}{L}
+\end{equation}
+\\
+Using the angular representation of the coordinates, the centre of mass $r_{com}$ is computed by the arctangent of the average sine and cosine components:
+\\
+\\
+\begin{equation} \label{3.9}
+\mathbf{r}_{\text{com}} = \frac{L}{2 \pi} \operatorname{atan2}\left(\frac{\sum_i \sin(\theta_i)}{N}, \frac{\sum_i \cos(\theta_i)}{N}\right)
+\end{equation}
+\\
+This method will ensure that the circular domain is respected when computing the averages. Finally, the swarm cohesion metric C(t) is calculated as the mean Euclidean distance between every particle and the centre of mass:
+\\
+\begin{equation} \label{3.10}
+C(t) = \frac{1}{N} \sum_{i=1}^{N} |\mathbf{r}_i - \mathbf{r}_{\text{com}}|
+\end{equation} 
+\\
+This provides a scalar measure of swarm cohesion at each time step allowing for it to be graphed and analysed. 
+\\
+\\
+\section{Vicsek Model Equations}
+%snake chain 
+%vicsek order parameter 
+%fourier transform 
+
+
+%%%%%% THE MATHS %%%%%%%%
+To calculate the shortest vector between two particles while considering the periodic boundary conditions uses the formula: 
+\\
+
+\subsection{Nearest Image Vector with Periodic Boundary Conditions}
+
+The nearest image vector, considering periodic boundary conditions, is calculated using the following:
+
+\[
+\mathbf{r}_{12} = \mathbf{r}_2 - \mathbf{r}_1
+\]
+
+\[
+\mathbf{r}_{\text{min}} = 
+\begin{cases} 
+\mathbf{r}_{12}, & \text{if } |\mathbf{r}_{12}| < \frac{L}{2} \\
+\mathbf{r}_{12} - \operatorname{sign}(\mathbf{r}_{12}) \cdot L, & \text{otherwise}
+\end{cases}
+\]
+\\
+\\
+Where:
+- \( \mathbf{r}_1, \mathbf{r}_2 \in \mathbb{R}^2 \text{ or } \mathbb{R}^3 \) are particle positions  
+- \( L \) is the domain size  
+- \( \operatorname{sign}(x) \) returns the sign of each component of the vector  
+
+\subsection{Interaction Forces}
+
+In this model, short-range repulsive forces are implemented to prevent particles from overlapping, which reflects physical constraints seen in natural systems. 
+\\
+\begin{equation} \label{3.11}
+\mathbf{F}_{ij} = - C \frac{\mathbf{r}_{ij}}{|\mathbf{r}_{ij}|^5}
+\end{equation}
+\\
+Here $r_{ij}= r_j-r_i$ is the displacement vector from particle $i$ to particle $j$. The $|r_{ij}|^{-5}$ ensures that the force becomes significant only at very short distances, thus acting like a hard core repulsion.
+\\
+This force is applied only if:
+
+\[
+|\mathbf{r}_{ij}| \le r_0
+\]
+\\
+\\
+Where:
+- \( C \) is the repulsive force constant  
+- \( r_0 \) is the interaction range for repulsive forces  
+- \( \mathbf{r}_{ij} \) is the vector from particle \( i \) to particle \( j \)  
+
+\subsection{Social Forces with Noise}
+
+This section defines the leader-follower dynamics. Each follower particle is influenced by its immediate predecessor in the chain structure, enforcing directional alignment through the social force. 
+
+\begin{equation} \label{3.12}
+\mathbf{F}_{\text{social}, i} = K \frac{\mathbf{r}_{\text{leader}, i}}{|\mathbf{r}_{\text{leader}, i}|}
+\end{equation}
+\\
+Here, $r_{leader, i}= r_{i-1}-r_{i}$ is the vector pointing from teh current particle $i$ to the position of the leader particle $i-1$. The force is normalised and then scaled by K, which determines the strength of the influence. 
+\\
+\\
+In addition to the forces, a stochastic noise term $\xi_i$ is introduced to better simulate read world fluctuations. 
+\\
+\begin{equation} \label{3.13}
+\boldsymbol{\xi}_i = \frac{\eta}{\sqrt{\Delta t}} \mathbf{n}_i, \quad \mathbf{n}_i \sim \mathcal{N}(0, 1)
+\end{equation}
+\\
+This Langevin-type noise prevents overly rigid motion and allows for more biologically plausible swarming dynamics. 
+\\
+\\
+Where:
+- \( K \) is the social force constant  
+- \( \eta \) is the noise strength  
+- \( \mathbf{n}_i \) is a random Gaussian vector  
+- \( \Delta t \) is the time step  
+
+\subsection{Velocity Update}
+
+The particle velocity is updated using the net force as follows:
+
+\begin{equation} \label{3.14}
+\mathbf{v}_i(t + \Delta t) = \mathbf{v}_i(t) + \mathbf{F}_i \Delta t
+\end{equation}
+\\
+Where:
+\\
+\begin{equation} \label{3.15}
+\mathbf{F}_i = \mathbf{F}_{\text{repulsive}, i} + \mathbf{F}_{\text{social}, i}
+\end{equation}
+\\
+To ensure all particles maintain a constant speed \( v_0 \), velocities are normalized:
+\\
+\begin{equation} \label{3.16}
+\mathbf{v}_i \leftarrow v_0 \frac{\mathbf{v}_i}{|\mathbf{v}_i|}
+\end{equation}
+
+\subsection{Position Update with Periodic Boundary Conditions}
+
+Positions are updated using Euler integration with periodic boundary conditions:
+
+\begin{equation} \label{3.17}
+\mathbf{r}_i(t + \Delta t) = (\mathbf{r}_i(t) + \mathbf{v}_i(t) \Delta t) \mod L
+\end{equation}
+\\
+\\
+Where:
+- \( \mathbf{r}_i \) is the particle position  
+- The modulo operator ensures particles wrap around the boundary  
+
+\subsection{Vicsek Order Parameter}
+
+The Vicsek order parameter quantifies the degree of alignment in the system which can be seen in more detail in \cite{selfdriven}:
+
+\begin{equation} \label{3.18}
+\Phi(t) = \frac{1}{N} \left| \sum_{i=1}^{N} \frac{\mathbf{v}_i(t)}{|\mathbf{v}_i(t)|} \right|
+\end{equation}
+\\
+This metric is crucial for assessing collective behaviour, especially in transitions between disordered and ordered phases.
+\\
+\\
+Where:
+- \( \Phi(t) \in [0, 1] \)  
+- \( N \) is the number of particles  
+- \( \mathbf{v}_i / |\mathbf{v}_i| \) represents the unit direction of each particle's velocity 
+
+\subsection{Data Smoothing}
+
+Raw data of the Vicsek order parameter $\Phi(t)$ exhibits high frequency fluctuations, or "spikes". This is due to the noise in the particle dynamics. These fluctuations can often obscure the underlying patterns when applying something like the Fourier transform. To address this issue, the data is smoothed by using a moving average filter:
+\\
+\begin{equation} \label{3.19}
+s_{i}= \frac{1}{7} \sum_{k=-3}^{3} x_{i+k}
+\end{equation}
+\\
+The equation each point $x_i$ with the average of itself and the immediate three points either side (7 point window). The result will preserve broader trends while suppressing the sharp noise, making the data more suitable for frequency analysis. 
+
+\subsection{Fourier Transform for Frequency Analysis}
+
+After the subsequent smoothing, the Vicsek order parameter is transformed into the frequency domain using the Fourier transform, which helps reveal periodic behaviour or oscillatory structures in the swarms alignment over time. 
+\\
+\begin{equation} \label{3.20}
+\hat{\Phi}(f) = \mathcal{F}(\Phi(t)) = \sum_{t=0}^{T-1} \Phi(t) e^{-2 \pi i f t / T}
+\end{equation}
+\\
+\\
+Here, $\hat\Phi$ represents the complex Fourier coeffiecient at frequency f, and T is the total time steps in the simulation. The corresponding frequencies for the transform are given by:
+\\
+\begin{equation} \label{3.21}
+f_k = \frac{k}{T \Delta t}, \quad k = 0, 1, \ldots, \frac{T}{2}
+\end{equation}
+\\
+These frequencies correspond to oscillations of the original signal at various time scales. 
+\\
+To interpret the results, the magnitude of the transform is need as computed as:
+\\
+\begin{equation} \label{3.22}
+|\hat{\Phi}(f)| = \sqrt{\operatorname{Re}(\hat{\Phi}(f))^2 + \operatorname{Im}(\hat{\Phi}(f))^2}
+\end{equation}
+\\
+This scalar quantity measures the amplitude of the oscillations at each frequency, allowing for the identification of dominant frequencies in the swarms collective motion. Such frequency domain analysis is valuable for detecting regular cycles or transitions in group behaviour, which are not easily visible in the raw time-domain data.  
+
+
+
+
+
+
+
+

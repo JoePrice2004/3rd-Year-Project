@@ -1,0 +1,351 @@
+\documentclass[12pt]{book}
+\usepackage[english]{babel}
+\usepackage{blindtext}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{chngcntr}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{fullpage}
+\usepackage{geometry}
+\usepackage{color}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{wrapfig,lipsum}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{import}
+\usepackage{float}
+\floatstyle{boxed}
+\restylefloat{figure}
+\usepackage{sidecap}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{cite}
+\usepackage{adjustbox}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{titlesec}
+\usepackage{subcaption}
+%\usepackage[sectionbib]{chapterbib}
+%\usepackage[backend=biber,refsection=section]{biblatex}
+\usepackage{array, boldline, rotating}% for thickhlines
+\usepackage{tabu}
+\usepackage{subfiles} % Best loaded last in the preamble
+%\usepackage[showframe]{geometry}
+%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{environ}
+\NewEnviron{NORMAL}{%
+    \scalebox{2}{$\BODY$}
+}
+\NewEnviron{HUGE}{%
+    \scalebox{2}{$\BODY$}
+}
+\floatstyle{plain}
+\restylefloat{figure}
+%\usepackage{pageslts}
+\pagestyle{fancy}
+\fancyhf{}
+\rfoot{Page \thepage \hspace{1pt} of \pageref{LastPage}}
+%\rfoot{Page \thepage\ of \pageref{LastPage}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\checkmark{\tikz\fill[scale=0.4](0,.35) -- (.25,0) -- (1,.7) -- (.25,.15) -- cycle;}
+
+\newcommand{\tb} {\textbf}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%to make table lines thicker%%%%%%%%%%%%%%%
+\makeatletter
+\newcommand{\thickhline}{%
+    \noalign {\ifnum 0=`}\fi \hrule height 1pt
+    \futurelet \reserved@a \@xhline
+}
+\newcolumntype{"}{@{\hskip\tabcolsep\vrule width 1pt\hskip\tabcolsep}}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\cfoot{Page \thepage{} of \pageref{LastPage}}
+% Redefine the figure, table, and equation numbering to include section numbers
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+% Ensure counters for figures, tables, and equations are reset at the start of each section
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\counterwithin{equation}{section}
+\begin{document}
+\begin{titlepage} % Suppresses headers and footers on the title page
+            \centering % Centre everything on the title page
+            \scshape % Use small caps for all text on the title page
+            \vspace*{\baselineskip} % White space at the top of the page
+            %------------------------------------------------
+            %         Title
+            %------------------------------------------------
+            \rule{\textwidth}{1.6pt}\vspace*{-\baselineskip}\vspace*{2pt} % Thick horizontal rule
+            \rule{\textwidth}{0.4pt} % Thin horizontal rule
+            \vspace{0.75\baselineskip}
+            {\LARGE LABORATORY \\ 1\\ MODULE HANDBOOK\\} % Title
+            \vspace{0.75\baselineskip}
+            \rule{\textwidth}{0.4pt}\vspace*{-\baselineskip}\vspace{3.2pt} % Thin horizontal rule
+            \rule{\textwidth}{0.6pt} % Thick horizontal rule
+%         \vspace{2\baselineskip}           
+            %------------------------------------------------
+            %         Subtitle
+            %------------------------------------------------
+            \vspace*{2\baselineskip}
+            %------------------------------------------------
+            %         Editor(s)
+            %------------------------------------------------
+            \includegraphics[width=6cm]{logo1.jpg}
+            \\
+            {\Large  School of Engineering and Physical Sciences}
+            \vspace{1.5\baselineskip} %
+            {\scshape\Large Marco Pinna \\ Matthew Booth \\} % Editor list
+            \vspace{1.5\baselineskip}
+            \textit{\Large {The University of Lincoln
+ \vspace{1.5\baselineskip}
+    \\ UK}} % Editor affiliation
+            \vfill
+
+           
+
+            %------------------------------------------------
+
+            %         Publisher
+
+            %------------------------------------------------
+
+           
+
+           
+
+            \vspace{0.3\baselineskip}
+
+           
+
+September     2024 % Publication year
+
+           
+
+%         {\large publisher} % Publisher
+
+ 
+
+\end{titlepage}
+
+ 
+
+ 
+
+ 
+
+\begin{figure}[H] % Use H to force exact placement
+
+    \centering
+
+    \includegraphics[width=\textwidth]{lab1.jpeg} % Adjust width as necessary
+
+    \caption*{}
+
+    \label{fig:book_image}
+
+\end{figure}
+
+ 
+
+ 
+
+%\begin{center}
+
+%\section*{Introduction}
+
+%\end{center}
+
+%\footnote{Laboratory Handbook 2020}
+
+%\frontmatter
+
+
+%\addcontentsline{toc}{chapter}{Foreword}
+
+%\Some text...
+
+
+%\addcontentsline{toc}{chapter}{Acknowledgement}
+
+%Some text..
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+ 
+
+\tableofcontents
+
+ 
+
+%%%%%%%%%%%%%%
+
+ 
+
+ 
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Briefing Notes for Laboratory 1}
+
+\input{briefing/briefing}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Overall mark}
+
+\input{overallmark/overall}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Specimen Scientific Report}
+
+\input{report/report}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\clearpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{Uncertainty and Errors}
+
+\input{errors/errors}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter{General Laboratory Safety Guide}
+
+\input{safety/safety}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+ 
+
+\chapter{Experiments}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\include{experiments/ballistic/ballistic.tex}
+
+ 
+
+\include{experiments/pendulumg/pendulum.tex}
+
+\include{experiments/prism/prism.tex}
+
+\include{experiments/speedlight/speedlight.tex}
+
+\include{experiments/quantum/quantum.tex}
+
+\include{experiments/charge/charge.tex}
+
+\include{experiments/diffraction/diffraction.tex}
+
+\include{experiments/sound/sound.tex}
+
+\include{experiments/interference/interference.tex}
+
+%\include{experiments/capacitor/capacitor}
+
+%\include{experiments/mechanical/mechanical}
+
+\include{experiments/lenses/lenses}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+ 
+
+ 
+
+ 
+
+%\chapter{Moment of Inertia and Angular Acceleration}
+
+ 
+
+ 
+
+ 
+
+ 
+
+\chapter{Appendix}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The appendix includes additional information, reference material, and any relevant data sheets or equations needed for the experiments.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\include{appendix/appendix}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\bibliography{reference.bib}
+
+\bibliographystyle{plain}
+
+ 
+
+\end{document}

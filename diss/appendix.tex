@@ -1,0 +1,86 @@
+\chapter*{Appendix}
+
+Included in the appendix will be more images showing the construction of the hierarchy with the simulations, the codes which are behind said simulations and further data for the change in parameter to back up any claims made in the prior sections.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{code couzin1.png}
+    \includegraphics[width=0.7\linewidth]{code couzin2.png}
+    \caption{First part of the Couzin model code I used for the simulations.}
+    \label{fig:Ccode1}
+\end{figure}
+
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{code couzin3.png}
+    \includegraphics[width=0.7\linewidth]{code couzin4.png}
+    \caption{Second part of the Couzin model code I used for the simulations.}
+    \label{fig:Ccode2}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{code vicsek1.png}
+    \includegraphics[width=0.7\linewidth]{code vicsek2.png}
+    \caption{First part of the Vicsek model code I used for the simulations.}
+    \label{fig:Vcode1}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{code vicsek3.png}
+    \includegraphics[width=0.7\linewidth]{code vicsek4.png}
+    \caption{Second part of the Vicsek model code I used for the simulations.}
+    \label{fig:Vcode2}
+\end{figure}
+
+\newpage
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{100 particle vicsek.png}
+    \includegraphics[width=0.7\linewidth]{100 particle vicsek fourier.png}
+    \caption{Structure, order parameter and Fourier transform using 100 particles}
+    \label{fig:100 vicsek}
+\end{figure}
+
+Figure \ref{fig:100 vicsek} showcases a snapshot of my Vicsek model simulation using 100 particles. The image clearly shows the global structure created by the local interactions. The order parameter measured from this system has notably less peaks than the prior \ref{fig:vicsek order}, along with a lower average global alignment. The Fourier graphs also shows a similar graphs as the prior but very clearly has less noise in the higher frequencies which reinforces the presences of stable group dynamics.
+
+\pagebreak
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{10000 step vicsek.png}
+    \includegraphics[width=0.7\linewidth]{10000 step vic fourier.png}
+    \caption{Structure, order parameter and Fourier transform over 10000 steps with 20 particles}
+    \label{fig:10000 vicsek}
+\end{figure}
+
+Figure \ref{fig:10000 vicsek} show the same Vicsek model showcase in the results section but was instead simulated over 10000 steps. 
+
+\pagebreak
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{3 chain vicsek.png}
+    \includegraphics[width=0.7\linewidth]{3 chain vicsek fourier.png}
+    \caption{Standard Vicsek model with three leader particles that repel the other chains}
+    \label{fig:3 chain}
+\end{figure}
+
+Figure \ref{fig:3 chain} showcases a Vicsek model using 3 leaders instead of 1 or 2, this model was made so that the different chains repelled each other when too come of proximity. As shown from the 2 chain system \ref{fig:dual}, and now this one you can conclude that the more leaders you introduce the lower the global alignment and global cohesion will be. 
+
+\pagebreak
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{vicsek high noise .png}
+    \includegraphics[width=0.7\linewidth]{vicsek high noise fourier .png}
+    \caption{Standard Vicsek model with $\eta=5$}
+    \label{fig:noisy vicsek}
+\end{figure}
+
+Figure \ref{fig:noisy vicsek} shows how increasing the noise of the system will reduce the global alignment of that system. This is due to the more irratic and sharp the directional shifts of the leader would be. 

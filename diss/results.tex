@@ -1,0 +1,186 @@
+\chapter{Results}
+
+
+%Purpose: Briefly remind the reader what conditions were tested and how the results are framed.
+%Content:
+%Number of particles, time steps, domain size, speed
+%Parameter variations (e.g. zone radius, noise level, vision cone angle)
+%Metrics used (Vicsek order parameter, swarm cohesion, vision connectivity %, etc.)
+%Tip: You can refer to the Methods section for details but give a concise summary here so readers stay oriented.
+
+It is very important to be aware that these simulations were conducted in an environment using arbitrary units. All parameters will be expressed as relative units scaled to the simulation as arbitrary units of measure. This allows for a general approach for behavioural analysis and is common practice in agent-based modelling where exact measurements and physical calibration are not required. 
+\\
+\newline
+The following results were taken from the data of simulations using the following parameters. For both models, the number of particles used was 20, the size of the domain was 50, the force constant was 150, the time step was 0.1 and the strength of social forces was 100. For the Couzin model, the unique parameters were repulsion radius = 1.0, alignment radius = 5.0, attraction radius = 10.0,  and this model was simulated using 3000 steps. As for the Vicsek model it was simulated with 3000 and a noise strength of 0.3.
+
+
+\section{Couzin model results}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.37\textwidth}
+ \centering
+ \begin{figure}
+     \includegraphics[width=\textwidth]{couzin pic 1 .png}
+     \caption{}
+     \label{fig:couzin pic 1}
+ \end{figure}
+ \begin{figure}
+     \includegraphics[width=\textwidth]{couzin pic 3.png}
+     \caption{}
+     \label{fig:couzin pic 3}
+ \end{figure}
+ \centering
+ \begin{figure}
+     \includegraphics[width=\textwidth]{couzin pic 5.png}
+     \caption{}
+     \label{fig:couzin pic 5}
+ \end{figure}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.50\textwidth}
+  \textbf{Simulation Progression Overview}
+\\
+  %text 
+Figure 4.1-4.3 depict the formation and structure of the Couzin-model based particle system split into 3 points in time. These highlight the transition from a disordered state, to a scatted collection of agent, to the tight cohesive aligned swarm. 
+\\
+Figure \ref{fig:couzin pic 1} shows the initial state of the system where all of the particles are placed at random is a disordered state with independent motion and minimal coordination. The lack of any order in this system will be shown by the high average distance to the centre of mass shown in \ref{fig:Couzin swarm}
+\\
+Figure \ref{fig:couzin pic 3} shows that local interaction have begun to dominate as particles have started aligning with their neighbours forming clusters. The hierarchical effects are starting to emerge although the particles are still spread out in different groups so the global cohesion would still be larger side.    
+\\
+Figure \ref{fig:couzin pic 5} shows how after a period of time the clusters of particles have come in a close enough range to each other to be effected by the zone of attraction allowing for the singular clump to form, the average distance to centre of mass at this stage would be a lot smaller as the particles are all clumped together in one swarm. 
+\end{minipage}
+\end{figure}
+
+My Couzin model simulation was run in three dimensions with a periodic domain. At each time step particles will update their direction and velocity depended on what interaction zone they are in. If they are not in any of the zones of another particle their direction and velocity remain constant. These zones allow the particles to avoid collisions, align with neighbours and stay close to the group. These resultant effects create the emergence of a stable coordinated swarm like behaviour. 
+\\
+\\
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{couzin swarm data 1.png}
+    \caption{Average distance to the swarms centre of mass against time, as a measure of cohesion.}
+    \label{fig:Couzin swarm}
+\end{figure}
+
+
+Figure \ref{fig:Couzin swarm} shows one such outcome of my Couzin model simulation. At the start of the graph on the left, we can see that the average distance from the centre of mass is at its largest, as all the particles are in a random location by design and are therefore spread out without any order. As the graph continues to the right, as time passes, individual particles will begin to randomly travel into each others zones of attraction causing them to decrease the distance to the centre of mass, as more and more particles are pulled together. At the time step of around 1400 the graph shows a sharp drop, this is signifying that all of the particles have become part of the same swarm. Even while being at a low value, the graph still shows fluctuation in the cohesion until around step 1600. This is due to the particles still not being completely stable, as the resultant momentum of the two groups of particles combining causes the particles to swap between repulsion and attraction until they become stable and aligned within the alignment zone. After step 1600 the graph become almost completely flat showing that the particles are now travelling as a fully cohesive swarm with a clear structure. This shows how the simple rules defined in my Couzin model can form a clear global structure without any central control. 
+\\
+\\
+Overall, this result shows that my Couzin model is effective in creating a self-organising, stable swarm-like behaviour. The stable cohesion after the decrease shown in the graph implies the system has formed a long-term collective state. This being typical of the kind of emergent behaviour models similar to mine are designed to create.  
+
+
+
+\section{Vicsek model results}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.37\textwidth}
+ \centering
+ \begin{figure}
+     \includegraphics[width=\textwidth]{vicsek sim pic 1.png}
+     \caption{}
+     \label{fig:vic pic 1}
+ \end{figure}
+ \begin{figure}
+     \includegraphics[width=\textwidth]{vicsek sim pic 2.png}
+     \caption{}
+     \label{fig:vicsek pic 2}
+ \end{figure}
+ \centering
+ \begin{figure}
+     \includegraphics[width=\textwidth]{vicsek sim pic 4.png}
+     \caption{}
+     \label{fig:vicsek pc 3 }
+ \end{figure}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.50\textwidth}
+  \textbf{Simulation Progression Overview}
+\\
+  %text 
+At the beginning of the simulation shown by Figure \ref{fig:vic pic 1}, the particles are initially distributed randomly throughout the three-dimensional domain, with no noticeable structure or alignment. Each agent is moving independently, subject to random noise, and there is no clear global direction or order present in the system.
+\\
+\\
+As the simulation progresses shown by Figure \ref{fig:vicsek pic 2}, early signs of directional alignment start to appear. Particles begin to influence each other’s heading through local interactions, and small clusters start forming where neighbours share similar velocities. Despite the presence of noise, the leader’s Gaussian-driven direction gradually pulls more of the swarm into a common orientation.
+\\
+\\
+By the final stages of the simulation shown by Figure \ref{fig:vicsek pc 3 }, the particles have achieved a high degree of global alignment. The swarm has organised into a tight, coherent structure where nearly all agents are moving in the same direction. This outcome reflects the successful balance between social forces, leader influence, and noise control within the modified Vicsek model. The system has transitioned from an initially disordered state to an ordered collective motion through simple local rules and hierarchical structure.
+
+\end{minipage}
+\end{figure}
+
+
+\subsection{Order Parameter}
+
+This model consists of using the Vicsek order parameter as a way of determining how ordered a system is. This is achieved by taking the absolute value of the summation of all of the individual particle unit directions, which are then divided by the number of particles in the system to measure the global coherence of the system at that singular step; this is then repeated for every single step. The Vicsek order parameter will be equal to zero in a completely disordered system with particles travelling in random directions; similarly, order parameter will be equal to one in a completely ordered system in which all particles are travelling in the same direction. 
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{vicsek 3 3000 steps.png}
+    \caption{Order parameter of particles against time in the single chain Vicsek model, showing how global alignment changes over time. }
+    \label{fig:vicsek order}
+\end{figure}
+
+%explain the data 
+
+Figure \ref{fig:vicsek order} shows how the smoothed order parameter $\phi(t)$ evolves over 3000 time steps in a Vicsek-type simulation. The order parameter shown in this figure is a standard measurement used to evaluate the degree of global alignment in collective motion and hierarchical models. It is defined as seen in equation \ref{3.18}, where N is the number of agents and $v_{i}(t)$ is a velocity vector of the $i$-th agent at the time step $t$. The result of this equation is a scalar value which is between 0 and 1, where 0 represents complete disorder and randomness and 1 represents perfect alignment where all agents are travelling the same direction. 
+\\
+\\
+In the simulation data shown in figure \ref{fig:vicsek order} the order parameter rapidly increases in the first 200 steps, which then stabilises around a relatively high value of $\phi \approx 0.8$. This shows that the system maintains a sustained level of global coordination. However there are largely noticeable fluctuations in data in the which are the result of noise within the system which was a defined parameter. 
+\\
+\\
+A key feature of this model is its leader following dynamics/ structure, where the single 'leader' determines the direction of motion. The direction of motion is controlled by a slowly-varying Gaussian vector shown in equation \ref{3.13}. This acts as somewhat of a compass sampled from a normal distribution which creates a gradual direction drift over time rather than sudden sharp turns. Due to the underline structure of the group formation, the leader effectively steers the group due to the swarm aligning to follow the leader.
+\\
+\\
+Because the leaders direction is not fixed, the varying order parameter can be linked to the changes in the Gaussian vector. When the leader changes direction even slightly a lagged response is seen in the swarm as the following agents have to reorient themselves to follow the leader. This is what causes the fluctuation in order parameter which results in the wave like structure in the order parameter. This effect is made even more noticeable by the fact that all of the particles are moving at a fixed speed \ref{3.16}, which means only the direction is varying. 
+\\
+\\
+Overall, even though the order parameter fluctuates it maintains a high value which confirms that my Vicsek model with leader dynamics and periodic boundaries will sustain strong alignment dynamics even under slow changes in directional input. 
+
+\subsection{Fourier transform}
+
+To further understand the long term dynamics of my Vicsek model while under a hierarchical structure I've applied a Fourier transform shown by equation \ref{3.20} to the order parameter shown by figure \ref{fig:vicsek order}. The ultimate goal of this was to analyse and identify any periodic movements or dominant frequencies with the systems alignment behaviour which may not be easily visible purely looking at the time domain. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{vicsek fourier 3 3000 steps.png}
+    \caption{Fourier transform applied to the whole order parameter graph, plotting magnitude against frequency. }
+    \label{fig:fourier}
+\end{figure}
+
+The resultant spectrum shown in figure \ref{fig:fourier} displays a large peak in the low-frequency region. This is an indication of slow, large scale oscillations in the global alignment of the system. This means that the alignment changes happen gradually and periodically over long intervals. This makes sense in the context of my Vicsek models setup as the leaders dynamics are controlled by a Gaussian vector which slowly varies over time., and since the rest of the swarm aligns with the leader the entire system exhibits delayed but smooth direction changes. 
+\\
+\\
+The absence of strong peak in the higher frequencies indicates that there are no fast or repetitive fluctuation in the systems order, this supports the conclusion that the swarm eventual stabilises to maintain  relatively coherent direction of travel. This matches what is observed in the order parameter earlier as once a high level of order is obtain the system retains it only with minor fluctuations. 
+\\
+\\
+From an analytical viewpoint, the presence of a such strong low-frequency components implies that the collective behaviour of the swarm is dominated by long term trends, which are caused by the leaders changing direction. While the individual particles follow local rules, the global structure is shaped by a single directional influence that slowly changes over time. In contrast it is my belief that a fully decentralised Vicsek model without a leader particle would likely show higher frequency fluctuations because of spontaneous particle rearrangements or distributed noise.  
+\\
+\\
+finally from a modelling perspective the frequency domain analysis supports the idea that the hierarchical structure creates stability in the system, in particular by damping sudden shift in the direction which would otherwise have emerged in a fully decentralised model. 
+
+\subsection{Multi-chain Structure}
+
+In an extension of the original Vicsek model implementation shown in the prior subsection, the system was modified by introducing a second leader particle rather than a single global leader. Each leader particle follows an independent trajectory governed by a Gaussian perturbation, and the remaining agents align their directions based on local interactions and indirect influence from these leaders. This adjustment to the system parameters resulted in a notably different spatial organisation compared to the earlier single-leader Vicsek model. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{dual chain.png}
+    \caption{Structure and Order parameter of an altered Vicsek model which includes two leader particles.}
+    \label{fig:dual}
+\end{figure}
+
+Figure \ref{fig:dual} illustrates the final configuration of the simulation with dual leaders. Instead of the swarm collapsing into a single coherent chain, the particle population self-organises into two separate, elongated chain-like structures. Each chain exhibits strong internal alignment, but there is a clear partitioning between the two groups, with minimal interaction across the gap.
+\\
+\\
+This behaviour is a direct consequence of the balance between local alignment \ref{3.15} and the stochastic perturbations introduced by noise \ref{3.17}. The standard Vicsek update rule \ref{3.16}, combined with repulsion modifications to make sure the particles don't collide, encourages neighbouring particles to adopt similar headings, but the presence of two independent leaders creates divergent alignment basins. As a result, particles partition themselves into distinct subgroups aligned with their respective leaders. 
+\\
+\\
+Mathematically, the system exhibits a form of spontaneous symmetry breaking. In the original single-leader Vicsek system, local interactions eventually drive the swarm towards a globally unified alignment. In contrast, the dual-leader system introduces competing directional biases, leading to the coexistence of two semi-stable attractors within the particle network. The resulting spatial segregation demonstrates how minor changes in leadership topology can significantly influence emergent system geometry.
+\\
+\\
+Overall, comparing the original and modified Vicsek models reveals how the introduction of multiple leader influences can fundamentally alter swarm structure. This demonstrates that even in systems governed by simple local interaction rules, the topology of information flow plays a crucial role in determining macroscopic organisational patterns.
+\\
+\\
+

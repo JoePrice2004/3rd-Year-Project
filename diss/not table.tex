@@ -1,0 +1,45 @@
+\section*{Notation and Symbol Definitions}
+\
+\begin{table}[hbt!] \label{Table3.1}
+    \centering
+    \begin{tabular}{>{$}c<{$} l l}
+        \toprule
+        \text{Symbol} & \text{Definition} & \text{Units/Notes} \\
+        \midrule
+        \mathbf{r}_i, \mathbf{r}_j & Position vectors of particles i and j & $\mathbb{R}^2$ \text{ or } $\mathbb{R}^3$ \\
+        \mathbf{r}_{ij} & Vector from particle i to particle j & $\mathbf{r}_j - \mathbf{r}_i$ \\
+        L & Domain size (with periodic boundary conditions) & \text{Length unit} \\
+        \mathbf{r}_{\text{min}} & Minimum image vector with periodic boundaries & \text{Vector} \\
+        \mathbf{F}_{ij} & Repulsive force between particles i and j & \text{Force unit (e.g., N)} \\
+        C & Repulsive force constant & \text{Force per distance unit} \\
+        r_0 & Interaction range for repulsive forces & \text{Length unit} \\
+        \mathbf{F}_{\text{social}, i} & Social force applied to particle i & \text{Force unit} \\
+        K & Social force constant & \text{Force per distance unit} \\
+        \mathbf{r}_{\text{leader}, i} & Vector from leader to follower particle i & \text{Vector} \\
+        \mathbf{\xi}_i & Noise vector applied to particle i & \text{Random Gaussian vector} \\
+        \eta & Noise strength & \text{Dimensionless/ Velocity unit} \\
+        \Delta t & Time step & \text{Time unit} \\
+        \mathbf{n}_i & Random unit vector with Gaussian distribution & $N(0, 1)$ \\
+        \mathbf{v}_i & Velocity vector of particle i & \text{Velocity unit} \\
+        v_0 & Constant particle speed & \text{Velocity unit} \\
+        \Phi(t) & Vicsek order parameter at time t & \text{Dimensionless} \\
+        N & Number of particles & \text{Integer} \\
+        \hat{\Phi}(f) & Fourier transform of the Vicsek order parameter & \text{Complex number} \\
+        f & Frequency & \text{Frequency unit (e.g., Hz)} \\
+        T & Total number of time steps & \text{Time unit} \\
+        k & Frequency index in Fourier analysis & \text{Integer} \\
+        \operatorname{sign}(x) & Sign function that returns -1, 0, or 1 & \text{Dimensionless} \\
+        \mathcal{F}(\Phi(t)) & Fourier transform of $\Phi(t)$ & \text{Complex number} \\
+        \operatorname{Re}(x) & Real part of a complex number & \text{Dimensionless} \\
+        \operatorname{Im}(x) & Imaginary part of a complex number & \text{Dimensionless} \\
+        \mathbf{F}_{\text{rep}, i} & \text{Repulsion force applied to particle } i & \text{Force unit} \\
+        \mathbf{F}_{\text{align}, i} & \text{Alignment force applied to particle } i & \text{Force unit} \\
+        \mathbf{F}_{\text{attr}, i} & \text{Attraction force applied to particle } i & \text{Force unit} \\
+        \mathbf{\theta}_i & \text{Angular representation of particle position } i & \text{Angle in radians} \\
+        \mathbf{c}_{\text{com}} & \text{Center of mass position (unwrapped)} & \text{Length unit} \\
+        d_i & \text{Distance from particle } i \text{ to the centre of mass} & \text{Length unit} \\
+        \text{Cohesion}(t) & \text{Average distance to centre of mass at time } t & \text{Length unit} \\
+        \bottomrule
+    \end{tabular}
+    \caption{List of symbols and notations used in the analysis.}
+\end{table}
